@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raghubeer Singh | Portfolio</title>
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --bg-color: #0a0a0a;
+        --card-bg: #141414;
+        --text-main: #ffffff;
+        --text-muted: #a1a1a1;
+        --accent-color: #ff6b35; /* Burnt Orange */
+        --accent-glow: rgba(255, 107, 53, 0.2);
+        --transition: all 0.3s ease;
+        --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: var(--font-main);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        width: 100%;
+        display: block;
+      }
+
+      /* --- NAVIGATION --- */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid #222;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--accent-color);
+      }
+      .cta-btn {
+        border: 1px solid var(--accent-color);
+        color: var(--accent-color);
+        padding: 8px 20px;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .cta-btn:hover {
+        background-color: var(--accent-color);
+        color: white;
+      }
+
+      /* --- HERO SECTION --- */
+      header {
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+        background: radial-gradient(
+          circle at center,
+          #1a100c 0%,
+          var(--bg-color) 70%
+        );
+      }
+
+      header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+      header p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        max-width: 600px;
+        margin-bottom: 30px;
+      }
+
+      /* --- PORTFOLIO SYSTEM --- */
+      .container {
+        padding: 50px 5%;
+      }
+
+      /* 1. Category Title Styling */
+      .category-header {
+        margin-top: 80px;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .category-title {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .category-line {
+        height: 1px;
+        background: #333;
+        flex-grow: 1;
+      }
+
+      /* 2. Grid System */
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      /* 3. Project Card Styling */
+      .project-card {
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #222;
+        transition: var(--transition);
+        position: relative;
+        group: "project";
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .card-image {
+        height: 200px;
+        width: 100%;
+        background-color: #222;
+        overflow: hidden;
+      }
+
+      .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures images fill the box perfectly */
+        transition: transform 0.5s ease;
+      }
+
+      .project-card:hover .card-image img {
+        transform: scale(1.05); /* Zoom effect on hover */
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .card-tag {
+        font-size: 0.75rem;
+        color: var(--accent-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+      .card-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      /* --- CONTACT SECTION --- */
+      .contact-section {
+        padding: 100px 5%;
+        text-align: center;
+        border-top: 1px solid #222;
+        margin-top: 100px;
+      }
+
+      .contact-form {
+        max-width: 500px;
+        margin: 40px auto 0;
+        text-align: left;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 15px;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        color: white;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--accent-color);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* --- MOBILE --- */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.5rem;
+        }
+        .category-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Raghubeer <span>Singh.</span></div>
+      <a href="#contact" class="cta-btn">Start Project</a>
+    </nav>
+
+    <header>
+      <h1>Concept to Creation.</h1>
+      <p>
+        I build digital assets, solve software problems, and design visuals that
+        work.
+      </p>
+    </header>
+
+    <div class="container">
+      <div class="category-header">
+        <h2 class="category-title">Software & Tools</h2>
+        <div class="category-line"></div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+              alt="Code"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-tag">Python Automation</span>
+            <h3 class="card-title">Data Scraper Tool</h3>
+            <p class="card-desc">
+              Automated script to gather market research data for e-commerce
+              clients.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+              alt="Dashboard"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-tag">Web App</span>
+            <h3 class="card-title">Inventory Dashboard</h3>
+            <p class="card-desc">
+              A dark-mode inventory management system for retail.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-header">
+        <h2 class="category-title">Visual & Concept Art</h2>
+        <div class="category-line"></div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
+              alt="Abstract"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-tag">Brand Identity</span>
+            <h3 class="card-title">Neon Flux</h3>
+            <p class="card-desc">
+              Brand visual identity pack for a tech startup.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1635322966219-b75ed372eb01?auto=format&fit=crop&w=600&q=80"
+              alt="3D"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-tag">Poster Design</span>
+            <h3 class="card-title">Event Promo</h3>
+            <p class="card-desc">
+              High-resolution promotional assets for a music festival.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-header">
+        <h2 class="category-title">3D Models</h2>
+        <div class="category-line"></div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="card-image">
+            <img
+              src="https://images.unsplash.com/photo-1616469829941-c7200edec809?auto=format&fit=crop&w=600&q=80"
+              alt="3D Shape"
+            />
+          </div>
+          <div class="card-content">
+            <span class="card-tag">Blender</span>
+            <h3 class="card-title">Architectural Concept</h3>
+            <p class="card-desc">
+              Modern housing concept render for real estate visualization.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="contact" class="contact-section">
+      <h2>Ready to build something?</h2>
+      <p style="color: #888">Tell me what you need. I'll handle the rest.</p>
+
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Project Details..." rows="5"></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </section>
+
+    <footer
+      style="text-align: center; padding: 20px; font-size: 0.8rem; color: #555"
+    >
+      &copy; 2024 Raghubeer Singh.
+    </footer>
+  </body>
+</html>
